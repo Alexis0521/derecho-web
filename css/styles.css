@@ -1,0 +1,972 @@
+
+/* =========================================
+   01. VARIABLES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --primary: #0f1c2e;
+    --primary-light: #1b2d45;
+    --gold: #c5a059;
+    --gold-light: #e4c88f;
+    --gold-dark: #967238;
+    --cream: #f5f2eb;
+    --white: #ffffff;
+    --text: #344154;
+    --muted: #667085;
+    --border: #e4e1da;
+
+    --font-title: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+
+    --shadow: 0 12px 35px rgba(15, 28, 46, 0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--gold-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.section-heading h2,
+.about-content h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 24px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   02. MENÚ DE NAVEGACIÓN
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    color: var(--gold);
+}
+
+.logo strong {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-menu a {
+    position: relative;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #d5dce5;
+    transition: var(--transition);
+}
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--white);
+}
+
+.menu-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+
+/* =========================================
+   03. PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 90% 20%,
+            #243951 0%,
+            transparent 55%
+        ),
+        var(--primary);
+
+    min-height: calc(100vh - 85px);
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+    color: var(--white);
+    line-height: 1.13;
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-text > p {
+    color: #c0cbd8;
+    font-size: 1.05rem;
+    max-width: 570px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--primary);
+    border: 1px solid var(--gold);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.hero-academic {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a6b3c4;
+    font-size: 0.8rem;
+    margin-top: 45px;
+}
+
+.hero-academic svg {
+    color: var(--gold);
+    width: 20px;
+}
+
+.hero-visual {
+    position: relative;
+    padding: 12px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.hero-image {
+    min-height: 530px;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(15, 28, 46, 0.4),
+            transparent 65%
+        ),
+        url("../assets/images/hero.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #34465b, #142338);
+}
+
+.hero-image-caption {
+    position: absolute;
+    bottom: 30px;
+    left: -25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--cream);
+    color: var(--primary);
+    padding: 20px 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold);
+}
+
+.hero-image-caption svg {
+    color: var(--gold-dark);
+    width: 25px;
+    height: 25px;
+}
+
+
+/* =========================================
+   04. PROGRAMA DE FORMACIÓN
+========================================= */
+
+.about {
+    background: var(--cream);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    min-height: 460px;
+    background:
+        url("../assets/images/derecho.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #c9bca5, #86765e);
+    border-radius: 5px;
+    box-shadow: -16px 16px 0 var(--gold);
+}
+
+.about-content > p {
+    margin-bottom: 20px;
+}
+
+.highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.highlight svg {
+    flex-shrink: 0;
+    color: var(--gold-dark);
+    width: 27px;
+    height: 27px;
+}
+
+.highlight p {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   05. IMPORTANCIA DEL DERECHO
+========================================= */
+
+.importance {
+    background: var(--white);
+}
+
+.importance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    position: relative;
+    background: var(--white);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.35s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.feature-card:hover::before {
+    width: 100%;
+}
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: var(--cream);
+    color: var(--gold-dark);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.card-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.feature-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   06. EJEMPLOS DE LA VIDA COTIDIANA
+========================================= */
+
+.examples {
+    background: var(--cream);
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.example-card {
+    background: var(--white);
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(15, 28, 46, 0.04);
+    transition: var(--transition);
+}
+
+.example-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.example-image {
+    height: 250px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #b8b3a8;
+    transition: filter 0.3s ease;
+}
+
+.example-card:hover .example-image {
+    filter: brightness(1.08);
+}
+
+.example-laboral {
+    background-image: url("../assets/images/laboral.jpg");
+}
+
+.example-tutela {
+    background-image: url("../assets/images/tutela.jpg");
+}
+
+.example-consumidor {
+    background-image: url("../assets/images/consumidor.jpg");
+}
+
+.example-familia {
+    background-image: url("../assets/images/familia.jpg");
+}
+
+.example-content {
+    padding: 32px;
+}
+
+.category {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    letter-spacing: 1.8px;
+    margin-bottom: 15px;
+}
+
+.example-content h3 {
+    font-size: 1.65rem;
+    margin-bottom: 15px;
+}
+
+.example-content p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   07. CONCLUSIÓN Y REFLEXIÓN
+========================================= */
+
+.conclusion {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #23364f,
+            var(--primary) 75%
+        );
+
+    color: var(--white);
+    text-align: center;
+    overflow: hidden;
+}
+
+.conclusion-content {
+    max-width: 850px;
+}
+
+.conclusion-icon {
+    display: block;
+    width: 65px;
+    height: 65px;
+    color: var(--gold);
+    margin: 0 auto 30px;
+    stroke-width: 1.2;
+}
+
+.conclusion .section-label {
+    color: var(--gold-light);
+}
+
+.conclusion h2 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.conclusion p {
+    color: #c0cbd8;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.conclusion-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 40px auto 20px;
+}
+
+.conclusion-signature {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   08. RECURSOS JURÍDICOS
+========================================= */
+
+.resources {
+    background: var(--white);
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.resource-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.resource-card > svg:first-child {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    color: var(--gold-dark);
+}
+
+.resource-card > svg:last-child {
+    flex-shrink: 0;
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    color: var(--gold-dark);
+}
+
+.resource-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.resource-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.resource-card:hover {
+    background: var(--cream);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   09. PIE DE PÁGINA
+========================================= */
+
+.footer {
+    background: #0a1422;
+    color: #a6b3c4;
+    padding-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    margin-top: 20px;
+}
+
+.footer-academic h3 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.footer-academic p {
+    font-size: 0.85rem;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px 0;
+    font-size: 0.8rem;
+}
+
+.footer-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+}
+
+.footer-bottom svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =========================================
+   10. ANIMACIONES
+========================================= */
+
+.hero-text {
+    animation: fade-up 0.9s ease both;
+}
+
+.hero-visual {
+    animation: fade-up 1.2s ease both;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   11. DISEÑO RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .nav-menu a {
+        font-size: 0.78rem;
+    }
+
+    .hero-content {
+        gap: 40px;
+    }
+
+    .hero-image {
+        min-height: 460px;
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+
+    .importance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+}
+
+
+/* =========================================
+   12. DISEÑO RESPONSIVE — CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 0;
+    }
+
+    .hero-content,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+
+    .hero-image {
+        min-height: 400px;
+    }
+
+    .hero-image-caption {
+        left: 0;
+        bottom: 25px;
+        padding: 15px 20px;
+    }
+
+    .hero-academic {
+        margin-top: 30px;
+    }
+
+    .about-image {
+        min-height: 330px;
+        box-shadow: -8px 8px 0 var(--gold);
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .importance-grid,
+    .examples-grid,
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 28px;
+    }
+
+    .example-image {
+        height: 230px;
+    }
+
+    .example-content {
+        padding: 25px;
+    }
+
+    .footer-content,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero-image {
+        min-height: 320px;
+    }
+
+    .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+    }
+
+    .resource-card {
+        padding: 20px;
+        gap: 15px;
+    }
+}
+
+
+/* =========================================
+   13. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
