@@ -1,12 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // 01. Inicializar iconos de Lucide
-    if (typeof lucide !== "undefined") {
-        lucide.createIcons();
-    }
-
-    // 02. Menú de navegación móvil
+    // Menú de navegación móvil
     const menuToggle = document.querySelector(".menu-toggle");
     const navMenu = document.querySelector(".nav-menu");
     const navLinks = document.querySelectorAll(".nav-menu a");
@@ -20,13 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
             open ? "Cerrar menú" : "Abrir menú"
         );
 
-        menuToggle.innerHTML = open
-            ? '<i data-lucide="x"></i>'
-            : '<i data-lucide="menu"></i>';
-
-        if (typeof lucide !== "undefined") {
-            lucide.createIcons();
-        }
+        menuToggle.textContent = open ? "Cerrar" : "Menú";
     }
 
     menuToggle.addEventListener("click", () => {
@@ -47,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 03. Animaciones al desplazarse
+    // Animaciones al desplazarse
     const revealElements = document.querySelectorAll(`
         .section-heading,
         .about-image,
@@ -69,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         }, {
-            threshold: 0.12
+            threshold: 0.04
         });
 
         revealElements.forEach(element => {
@@ -78,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 04. Resaltar la sección activa
+    // Resaltar la sección activa
     const sections = document.querySelectorAll("main section[id]");
 
     function updateActiveLink() {
@@ -90,6 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 current = section.id;
             }
         });
+
+        if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) {
+            current = sections[sections.length - 1].id;
+        }
 
         navLinks.forEach(link => {
             const active =
@@ -109,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         passive: true
     });
 
+    window.addEventListener("resize", updateActiveLink);
     updateActiveLink();
 
 });

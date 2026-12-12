@@ -13,14 +13,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
           rel="stylesheet">
 
     <!-- Estilos -->
     <link rel="stylesheet" href="css/styles.css">
 
-    <!-- Iconos -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -31,15 +29,18 @@
         <nav class="navbar container">
 
             <a href="#inicio" class="logo">
-                <i data-lucide="scale"></i>
-                <span>Derecho <strong>& Sociedad</strong></span>
-            </a>
+                    <svg viewBox="0 0 48 48" aria-hidden="true" fill="none">
+                        <path stroke="currentColor" stroke-width="3" d="M3 5h11c24 0 24 33 0 33H3M9 5v33"/>
+                        <path stroke="#bb914b" stroke-width="3" d="M42 22v-8c-5-5-21-5-21 4 0 10 22 5 22 16 0 10-16 11-23 5v-7"/>
+                    </svg>
+                    <span>Derecho <em>&amp;</em> Sociedad</span>
+                </a>
 
             <button class="menu-toggle"
                     aria-label="Abrir menú"
                     aria-expanded="false"
                     aria-controls="nav-menu">
-                <i data-lucide="menu"></i>
+                Menú
             </button>
 
             <ul class="nav-menu" id="nav-menu">
@@ -63,52 +64,20 @@
 
                 <div class="hero-text">
 
-                    <span class="eyebrow">
-                        JUSTICIA · EQUIDAD · CONVIVENCIA
-                    </span>
-
-                    <h1>
-                        El Derecho como fundamento de
-                        <span>la sociedad.</span>
-                    </h1>
-
-                    <p>
-                        Descubre cómo el Derecho protege nuestras libertades,
-                        regula la convivencia y contribuye a la construcción
-                        de una sociedad más justa y equitativa.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#programa" class="btn btn-primary">
-                            Explorar el Derecho
-                            <i data-lucide="arrow-right"></i>
-                        </a>
-
-                        <a href="#ejemplos" class="btn btn-outline">
-                            Ver ejemplos
-                        </a>
-
-                    </div>
-
-                    <div class="hero-academic">
-                        <i data-lucide="graduation-cap"></i>
-                        <span>Proyecto académico · Programa de Derecho</span>
-                    </div>
-
-                </div>
-
-                <div class="hero-visual">
-                    <div class="hero-image"></div>
-
-                    <div class="hero-image-caption">
-                        <i data-lucide="scale"></i>
-                        <span>Justicia al servicio de la sociedad</span>
+                    <p class="eyebrow">Estudios jurídicos <span>Colombia</span></p>
+                    <h1>El Derecho como fundamento de <em>la sociedad.</em></h1>
+                    <p class="intro">¿Qué tienen en común un contrato de trabajo, la garantía de una compra y una acción de tutela? En cada caso, el Derecho nos ayuda a entender qué podemos exigir y qué obligaciones asumimos.</p>
+                    <div class="hero-links">
+                        <a href="#programa">Explorar el Derecho <span aria-hidden="true">↓</span></a>
+                        <a href="#ejemplos">Ver ejemplos</a>
                     </div>
                 </div>
 
+                <figure>
+                    <img src="assets/images/derecho.jpg" alt="Estatua de la Justicia junto a un libro abierto en una biblioteca">
+                    <figcaption><span>Fig. 01</span> La Justicia y sus símbolos</figcaption>
+                </figure>
             </div>
-
         </section>
 
 
@@ -117,7 +86,10 @@
 
             <div class="container about-grid">
 
-                <div class="about-image"></div>
+                <figure class="about-image">
+                    <img loading="lazy" src="assets/images/hero.jpg" alt="Balanza de bronce con los dos platillos en equilibrio">
+                    <figcaption><span>Fig. 02</span> La balanza como símbolo de equidad</figcaption>
+                </figure>
 
                 <div class="about-content">
 
@@ -132,21 +104,13 @@
                     </p>
 
                     <p>
-                        El programa de formación en Derecho prepara
-                        profesionales capaces de interpretar las leyes,
-                        defender los derechos de los ciudadanos, resolver
-                        conflictos y contribuir al fortalecimiento de
-                        la justicia.
+                        En el programa de Derecho, los estudiantes aprenden a interpretar las leyes, defender los derechos de las personas y resolver conflictos.
                     </p>
 
                     <div class="highlight">
 
-                        <i data-lucide="book-open"></i>
-
                         <p>
-                            Estudiar Derecho implica comprender las normas,
-                            pero también desarrollar un compromiso ético
-                            con la sociedad.
+                            Estudiar Derecho exige preguntarse cómo afectan nuestras decisiones a los demás. De ahí nace el compromiso ético con la sociedad.
                         </p>
 
                     </div>
@@ -170,9 +134,7 @@
                     <h2>¿Por qué es importante el Derecho?</h2>
 
                     <p>
-                        Su presencia es fundamental para garantizar
-                        el bienestar, la seguridad y la convivencia
-                        de los ciudadanos.
+                        ¿Cómo se limita el poder del Estado? ¿A quién podemos acudir ante un conflicto? Estas preguntas permiten reconocer seis funciones del Derecho.
                     </p>
 
                 </div>
@@ -180,10 +142,6 @@
                 <div class="importance-grid">
 
                     <article class="feature-card">
-
-                        <div class="card-icon">
-                            <i data-lucide="scale"></i>
-                        </div>
 
                         <h3>Justicia y equidad</h3>
 
@@ -197,10 +155,6 @@
 
                     <article class="feature-card">
 
-                        <div class="card-icon">
-                            <i data-lucide="shield-check"></i>
-                        </div>
-
                         <h3>Protección de derechos</h3>
 
                         <p>
@@ -212,10 +166,6 @@
                     </article>
 
                     <article class="feature-card">
-
-                        <div class="card-icon">
-                            <i data-lucide="users"></i>
-                        </div>
 
                         <h3>Convivencia social</h3>
 
@@ -229,10 +179,6 @@
 
                     <article class="feature-card">
 
-                        <div class="card-icon">
-                            <i data-lucide="landmark"></i>
-                        </div>
-
                         <h3>Democracia</h3>
 
                         <p>
@@ -245,10 +191,6 @@
 
                     <article class="feature-card">
 
-                        <div class="card-icon">
-                            <i data-lucide="briefcase-business"></i>
-                        </div>
-
                         <h3>Seguridad jurídica</h3>
 
                         <p>
@@ -260,10 +202,6 @@
                     </article>
 
                     <article class="feature-card">
-
-                        <div class="card-icon">
-                            <i data-lucide="handshake"></i>
-                        </div>
 
                         <h3>Resolución de conflictos</h3>
 
@@ -294,9 +232,7 @@
                     <h2>El Derecho en nuestra vida cotidiana</h2>
 
                     <p>
-                        Aunque muchas veces no lo notamos, el Derecho
-                        está presente en las decisiones y actividades
-                        que realizamos diariamente.
+                        En Colombia, las normas orientan decisiones tan distintas como aceptar un empleo, reclamar por una compra o acordar el cuidado de los hijos.
                     </p>
 
                 </div>
@@ -305,7 +241,7 @@
 
                     <article class="example-card">
 
-                        <div class="example-image example-laboral"></div>
+                        <img loading="lazy" src="assets/images/laboral.jpg" alt="">
 
                         <div class="example-content">
 
@@ -326,7 +262,7 @@
 
                     <article class="example-card">
 
-                        <div class="example-image example-tutela"></div>
+                        <img loading="lazy" src="assets/images/tutela.jpg" alt="">
 
                         <div class="example-content">
 
@@ -347,7 +283,7 @@
 
                     <article class="example-card">
 
-                        <div class="example-image example-consumidor"></div>
+                        <img loading="lazy" src="assets/images/consumidor.jpg" alt="">
 
                         <div class="example-content">
 
@@ -368,7 +304,7 @@
 
                     <article class="example-card">
 
-                        <div class="example-image example-familia"></div>
+                        <img loading="lazy" src="assets/images/familia.jpg" alt="">
 
                         <div class="example-content">
 
@@ -399,33 +335,21 @@
 
             <div class="container conclusion-content">
 
-                <i data-lucide="scale" class="conclusion-icon"></i>
-
                 <span class="section-label">04 — REFLEXIÓN FINAL</span>
 
                 <h2>
-                    Una sociedad justa comienza
-                    con el conocimiento de sus derechos.
+                    Conocer nuestros derechos es un primer paso para defenderlos.
                 </h2>
 
                 <p>
-                    El Derecho constituye una herramienta fundamental
-                    para proteger la dignidad humana, promover la igualdad
-                    y fortalecer la convivencia.
+                    El Derecho protege la dignidad humana y promueve la igualdad. Su valor se hace visible cuando una persona puede hacerse escuchar y encontrar una solución justa a un conflicto.
                 </p>
 
                 <p>
-                    La formación de profesionales comprometidos con la
-                    ética y la justicia contribuye a la construcción
-                    de una sociedad más consciente, participativa
-                    y respetuosa de los derechos de todos.
+                    Quienes se forman en Derecho tienen una responsabilidad especial en esa tarea. Explicar una norma con claridad también ayuda a que otros participen en las decisiones que afectan su vida.
                 </p>
 
-                <div class="conclusion-line"></div>
 
-                <span class="conclusion-signature">
-                    Derecho & Sociedad
-                </span>
 
             </div>
 
@@ -439,7 +363,7 @@
 
                 <div class="section-heading">
 
-                    <span class="section-label">05 — SIGUE APRENDIENDO</span>
+                    <span class="section-label">05 — FUENTES DE CONSULTA</span>
 
                     <h2>Recursos jurídicos</h2>
 
@@ -457,14 +381,10 @@
                        rel="noopener noreferrer"
                        class="resource-card">
 
-                        <i data-lucide="landmark"></i>
-
                         <div>
                             <h3>Corte Constitucional</h3>
                             <p>Jurisprudencia y protección constitucional.</p>
                         </div>
-
-                        <i data-lucide="arrow-up-right"></i>
 
                     </a>
 
@@ -473,14 +393,10 @@
                        rel="noopener noreferrer"
                        class="resource-card">
 
-                        <i data-lucide="book-open"></i>
-
                         <div>
                             <h3>SUIN-Juriscol</h3>
                             <p>Consulta de normativa colombiana.</p>
                         </div>
-
-                        <i data-lucide="arrow-up-right"></i>
 
                     </a>
 
@@ -489,14 +405,10 @@
                        rel="noopener noreferrer"
                        class="resource-card">
 
-                        <i data-lucide="scale"></i>
-
                         <div>
                             <h3>Rama Judicial</h3>
                             <p>Información sobre la administración de justicia.</p>
                         </div>
-
-                        <i data-lucide="arrow-up-right"></i>
 
                     </a>
 
@@ -505,14 +417,10 @@
                        rel="noopener noreferrer"
                        class="resource-card">
 
-                        <i data-lucide="shield"></i>
-
                         <div>
                             <h3>Defensoría del Pueblo</h3>
                             <p>Promoción y protección de los derechos humanos.</p>
                         </div>
-
-                        <i data-lucide="arrow-up-right"></i>
 
                     </a>
 
@@ -533,8 +441,11 @@
             <div class="footer-brand">
 
                 <a href="#inicio" class="logo">
-                    <i data-lucide="scale"></i>
-                    <span>Derecho & Sociedad</span>
+                    <svg viewBox="0 0 48 48" aria-hidden="true" fill="none">
+                        <path stroke="currentColor" stroke-width="3" d="M3 5h11c24 0 24 33 0 33H3M9 5v33"/>
+                        <path stroke="#bb914b" stroke-width="3" d="M42 22v-8c-5-5-21-5-21 4 0 10 22 5 22 16 0 10-16 11-23 5v-7"/>
+                    </svg>
+                    <span>Derecho <em>&amp;</em> Sociedad</span>
                 </a>
 
                 <p>
@@ -561,7 +472,6 @@
 
             <a href="#inicio">
                 Volver al inicio
-                <i data-lucide="arrow-up"></i>
             </a>
 
         </div>
