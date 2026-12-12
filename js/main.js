@@ -22,11 +22,19 @@ document.addEventListener("DOMContentLoaded", () => {
         setMenu(!navMenu.classList.contains("active"));
     });
 
-    navLinks.forEach(link => {
-        link.addEventListener("click", () => {
+    function closeOutsideMenu(event) {
+        if (navMenu.classList.contains("active") &&
+            !navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
             setMenu(false);
-        });
+        }
+    }
+
+    document.addEventListener("click", closeOutsideMenu);
+    document.addEventListener("focusin", closeOutsideMenu);
+    navMenu.addEventListener("click", event => {
+        if (event.target.closest("a")) setMenu(false);
     });
+    window.matchMedia("(max-width: 960px)").addEventListener("change", () => setMenu(false));
 
     document.addEventListener("keydown", event => {
         if (event.key === "Escape" &&
@@ -72,10 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateActiveLink() {
         let current = "inicio";
-        const offset = window.scrollY + 150;
+        const offset = document.querySelector(".header").getBoundingClientRect().bottom + 24;
 
         sections.forEach(section => {
-            if (offset >= section.offsetTop) {
+            if (offset >= section.getBoundingClientRect().top) {
                 current = section.id;
             }
         });
